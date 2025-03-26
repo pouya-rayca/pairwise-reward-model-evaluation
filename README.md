@@ -27,3 +27,9 @@ List feature names in vector order. Each comparison gives a prompt group, left a
 ## Scope
 
 A linear reward cannot express arbitrary interactions or intransitive preferences. The inverse penalized Hessian provides local uncertainty under a Gaussian prior. It does not account for reviewer clustering. The example uses synthetic data. Its results are a check on the implementation and carry no empirical performance claim.
+
+## Validation study
+
+Add prompt-held-out calibration and a comparison reversal check. Fit scaling and weights separately for each held-out prompt. Pool out-of-fold predictions in equal-width calibration bins and verify that swapping alternatives complements the predicted probability. Empty bins are omitted.
+
+See the [analysis](preferencefit/audit.py) and [regression cases](tests/test_audit.py). The command includes these results under `audit`.
