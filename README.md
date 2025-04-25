@@ -33,3 +33,15 @@ A linear reward cannot express arbitrary interactions or intransitive preference
 Add prompt-held-out calibration and a comparison reversal check. Fit scaling and weights separately for each held-out prompt. Pool out-of-fold predictions in equal-width calibration bins and verify that swapping alternatives complements the predicted probability. Empty bins are omitted.
 
 See the [analysis](preferencefit/audit.py) and [regression cases](tests/test_audit.py). The command includes these results under `audit`.
+
+## Reproduce the experiment
+
+**Stress test reward learning under a reversed verbosity shortcut**
+
+Draw preference labels from evidence quality alone. During training, verbosity is a near copy of quality. Reverse that correlation at evaluation time without changing the preference mechanism. Compare a model that uses both features with a restricted model that uses only evidence. Report paired log losses across 50 seeded replicates.
+
+```sh
+python -m preferencefit.experiment
+```
+
+[Experiment code](preferencefit/experiment.py) · [Recorded results](examples/experiment.json) · [Checks](tests/test_experiment.py)
