@@ -12,7 +12,7 @@ def audit(data, result):
     if type(n) != int or not 1 <= n <= 100:
         raise ValueError("invalid bin count")
     if len(np.unique(groups)) < 2:
-        return dict(status="need at least two prompts")
+        return {"status": "need at least two prompts"}
     logits = np.empty_like(y)
     swapped = np.empty_like(y)
     for group in np.unique(groups):
@@ -30,17 +30,17 @@ def audit(data, result):
         observed = float(y[take].mean())
         ece += float(take.mean()) * abs(estimated - observed)
         bins.append(
-            dict(
-                index=int(index),
-                mean_probability=estimated,
-                observed=observed,
-                count=int(take.sum()),
-            )
+            {
+                "index": int(index),
+                "mean_probability": estimated,
+                "observed": observed,
+                "count": int(take.sum()),
+            }
         )
-    return dict(
-        held_out=metrics(y, logits),
-        probability_left=p.tolist(),
-        calibration=bins,
-        ece=ece,
-        reversal_error=float(np.max(np.abs(p + swapped - 1))),
-    )
+    return {
+        "held_out": metrics(y, logits),
+        "probability_left": p.tolist(),
+        "calibration": bins,
+        "ece": ece,
+        "reversal_error": float(np.max(np.abs(p + swapped - 1))),
+    }
