@@ -5,12 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "preference-fit"
 description = "Train a pairwise reward model and evaluate generalization to unseen prompt groups."
-version = "0.1.0"
+version = "0.2.0"
 requires-python = ">=3.11"
 dependencies = ['numpy', 'scipy']
 
 [project.optional-dependencies]
-test = ["pytest>=8"]
+service = ["fastapi>=0.115", "uvicorn>=0.30", "sqlalchemy>=2", "pydantic>=2"]
+test = ["pytest>=8", "httpx2>=2", "fastapi>=0.168", "starlette>=1.11", "sqlalchemy>=2", "pydantic>=2"]
 
 [project.scripts]
 preference-fit = "preferencefit.__main__:main"
@@ -20,3 +21,6 @@ packages = ["preferencefit"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+preferencefit = ["schema.sql"]
