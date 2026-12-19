@@ -1,5 +1,7 @@
 # Testing pairwise reward models under a change in reviewer shortcuts
 
+[![Tracked source bytes by language, including tests](docs/source-bytes.svg)](#implementation-map)
+
 A longer answer can appear more convincing when higher-quality answers happen to be longer in training. The controlled experiment reverses that association while preserving the rule that generates each preference.
 
 Train a pairwise reward model and evaluate generalization to unseen prompt groups. The package runs as a Python command or as a local experiment service. The included study uses synthetic examples.
@@ -18,7 +20,7 @@ flowchart LR
 
 **[Local posterior uncertainty for pairwise rewards](docs/advanced-engine.md)**
 
-The [Go estimator](../engines/main.go) adds a second fitting path based on damped Newton updates. It reports uncertainty in the latent reward difference for each comparison, integrates the win probability over that uncertainty and estimates how many parameter directions the observations constrain.
+The [Go estimator](engines/main.go) adds a second fitting path based on damped Newton updates. It reports uncertainty in the latent reward difference for each comparison, integrates the win probability over that uncertainty and estimates how many parameter directions the observations constrain.
 
 ```sh
 go run ./engines < examples/input.json
@@ -27,6 +29,8 @@ go run ./engines < examples/input.json
 [Go implementation](engines/main.go) · [Test cases](engines/main_test.go) · [Example result](engines/result.json)
 
 ## Implementation map
+
+The chart counts bytes in tracked source and test files by extension. It excludes data, documentation, lockfiles and workflow configuration. Rebuild it from the repository root with `python scripts/source_bytes.py` after staging new files. GitHub Linguist uses its own classification rules.
 
 | Language | Module | Responsibility |
 | --- | --- | --- |
