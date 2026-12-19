@@ -1,0 +1,7 @@
+# Normalize source files across platforms and include executable SQL in Linguist.
+*.py text eol=lf
+*.go text eol=lf linguist-detectable=true
+*.java text eol=lf linguist-detectable=true
+*.rs text eol=lf linguist-detectable=true
+*.sql text eol=lf linguist-detectable=true
+*.sh text eol=lf linguist-detectable=true

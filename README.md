@@ -14,6 +14,17 @@ flowchart LR
     A --> B --> C --> D --> E
 ```
 
+## Implementation map
+
+| Language | Module | Responsibility |
+| --- | --- | --- |
+| Python | [Model](preferencefit/model.py) · [FastAPI](preferencefit/service.py) | Research computation and experiment API |
+| Go | [Batch client](cmd/batch/batch.go) | Concurrent submissions with ordered receipts |
+| Rust | [Independent calculation](native/check.rs) | Recompute selected measurements from tabular observations |
+| Java | [Comparison utility](native/Compare.java) | Validate keys and numerical tolerances |
+| SQL | [SQLite schema](preferencefit/schema.sql) | Transactional storage and windowed comparisons |
+| Shell | [Verification script](scripts/check.sh) | Build and run the cross-language checks |
+
 ## Run the study
 
 Use Python 3.11 or 3.12 from the repository root.
