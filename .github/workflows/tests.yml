@@ -1,5 +1,8 @@
 name: tests
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 jobs:
@@ -16,3 +19,7 @@ jobs:
       - run: python -m pip install '.[test]'
       - run: python -m pytest -q
       - run: preference-fit examples/input.json
+      - run: python -m preferencefit.experiment
+      - run: python -m pip install ruff==0.17.8
+      - run: ruff check .
+      - run: ruff format --check .

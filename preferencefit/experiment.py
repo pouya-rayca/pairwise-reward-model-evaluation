@@ -30,16 +30,16 @@ def experiment():
         scores.append(row)
     samples = np.asarray(scores)
     gap = samples[:, 2] - samples[:, 3]
-    return dict(
-        mean_log_loss=dict(
+    return {
+        "mean_log_loss": dict(
             zip(
                 ["same_full", "same_quality", "reversed_full", "reversed_quality"],
                 samples.mean(0).tolist(),
             )
         ),
-        reversed_gap_quantiles=np.quantile(gap, [0.05, 0.5, 0.95]).tolist(),
-        replicates=len(scores),
-    )
+        "reversed_gap_quantiles": np.quantile(gap, [0.05, 0.5, 0.95]).tolist(),
+        "replicates": len(scores),
+    }
 
 
 if __name__ == "__main__":
