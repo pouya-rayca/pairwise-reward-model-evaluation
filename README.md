@@ -2,7 +2,17 @@
 
 A longer answer can appear more convincing when higher-quality answers happen to be longer in training. The controlled experiment reverses that association while preserving the rule that generates each preference.
 
-Train a pairwise reward model and evaluate generalization to unseen prompt groups. The package runs as a Python command or as a local experiment service. The included study uses synthetic examples.
+[Replicate the comparison](RESEARCH.md) · [Run locally](#run-the-study) · [Methods](docs/methods.md) · [Verification](docs/verification.md) · [Service guide](docs/operations.md)
+
+## Can calibration error triple without changing any prediction?
+
+On twelve held-out comparisons, expected calibration error rises from **0.116 to 0.318** when the bin count changes. The fitted probabilities and log loss stay fixed. [See the sensitivity analysis →](RESEARCH.md)
+
+## Can correcting noisy labels recover a good policy?
+
+In the tabular preference study, knowing that 25% of comparisons were flipped reduced mean regret from 0.262 to 0.106 with full comparison support. Disconnecting the comparison graph removed the clear benefit. The experiment exposes the role of the reference policy and tests against an exact oracle.
+
+[Direct preference optimization under label noise](alignment/README.md) · [Study implementation](alignment/)
 
 ```mermaid
 flowchart LR
@@ -13,18 +23,6 @@ flowchart LR
     E["Shortcut reversal"]
     A --> B --> C --> D --> E
 ```
-
-## Additional analysis
-
-**[Local posterior uncertainty for pairwise rewards](docs/advanced-engine.md)**
-
-The [Go estimator](engines/main.go) adds a second fitting path based on damped Newton updates. It reports uncertainty in the latent reward difference for each comparison, integrates the win probability over that uncertainty and estimates how many parameter directions the observations constrain.
-
-```sh
-go run ./engines < examples/input.json
-```
-
-[Go implementation](engines/main.go) · [Test cases](engines/main_test.go) · [Example result](engines/result.json)
 
 ## Run the study
 
@@ -46,6 +44,16 @@ The first command after installation reads [this input](examples/input.json) and
 Reversing a spurious link between length and quality raised the full model’s average log loss from 0.468 to 0.691. The quality-only model stayed near 0.47.
 
 Inspect the training loss and held-out reliability bins separately. The held-out group cannot contribute to scaling. The experiment then tests a stronger shift by changing the relation between verbosity and evidence. A stable in-distribution score alone would miss this failure.
+
+## [Local posterior uncertainty for pairwise rewards](docs/advanced-engine.md)
+
+The [Go estimator](engines/main.go) adds a second fitting path based on damped Newton updates. It reports uncertainty in the latent reward difference for each comparison, integrates the win probability over that uncertainty and estimates how many parameter directions the observations constrain.
+
+```sh
+go run ./engines < examples/input.json
+```
+
+[Go implementation](engines/main.go) · [Test cases](engines/main_test.go) · [Example result](engines/result.json)
 
 ## Read the implementation
 
