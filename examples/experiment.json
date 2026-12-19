@@ -1,0 +1,14 @@
+{
+  "mean_log_loss": {
+    "reversed_full": 0.6906542347082589,
+    "reversed_quality": 0.4737185813398148,
+    "same_full": 0.4684718161290975,
+    "same_quality": 0.4725779504156694
+  },
+  "replicates": 50,
+  "reversed_gap_quantiles": [
+    0.15667752995496995,
+    0.2176927367111889,
+    0.2738346561255338
+  ]
+}
