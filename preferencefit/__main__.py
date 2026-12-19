@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from .audit import audit
 from .model import analyze
 
 
@@ -16,7 +17,7 @@ def main():
     try:
         data = json.loads(args.input.read_text(encoding="utf-8"))
         result = analyze(data)
-
+        result["audit"] = audit(data, result)
         print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
     except (ValueError, TypeError, KeyError, OSError) as exc:
         parser.error(str(exc))
