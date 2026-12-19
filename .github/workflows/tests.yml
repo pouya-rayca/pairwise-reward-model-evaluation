@@ -5,6 +5,8 @@ on:
   pull_request:
 permissions:
   contents: read
+env:
+  OPENBLAS_NUM_THREADS: "1"
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -36,3 +38,4 @@ jobs:
       - run: go vet ./...
       - run: go test ./...
       - run: go run ./engines < examples/input.json
+      - run: python -m alignment fit alignment/example.json

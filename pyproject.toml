@@ -17,10 +17,10 @@ test = ["pytest>=8", "httpx2>=2", "fastapi>=0.168", "starlette>=1.11", "sqlalche
 preference-fit = "preferencefit.__main__:main"
 
 [tool.setuptools]
-packages = ["preferencefit"]
+packages = ["preferencefit", "alignment"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "alignment/tests"]
 
 [tool.setuptools.package-data]
 preferencefit = ["schema.sql"]
