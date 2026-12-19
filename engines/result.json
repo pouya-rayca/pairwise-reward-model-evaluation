@@ -1,0 +1,149 @@
+{
+  "objective_trace": [
+    8.317766166719343,
+    6.27015502765706,
+    6.252161183296889,
+    6.2521432513718365,
+    6.252143251347741
+  ],
+  "coefficients": [
+    {
+      "feature": "evidence",
+      "map": 0.21691675221948734,
+      "local_sd": 0.3739813566053888
+    },
+    {
+      "feature": "verbosity",
+      "map": -0.03124715278154612,
+      "local_sd": 0.46211009213881804
+    },
+    {
+      "feature": "tool_failures",
+      "map": -0.884689494541876,
+      "local_sd": 0.7003485771738642
+    }
+  ],
+  "comparisons": [
+    {
+      "prompt": "q0",
+      "logit": 1.1328533995429093,
+      "logit_sd": 0.6831691116982489,
+      "posterior_mean_probability": 0.7370276758499537,
+      "probability_interval": [
+        0.4486483370182478,
+        0.9221439883269812
+      ]
+    },
+    {
+      "prompt": "q1",
+      "logit": 1.381017304543943,
+      "logit_sd": 0.9952300774678909,
+      "posterior_mean_probability": 0.7607325589540074,
+      "probability_interval": [
+        0.36132963119370753,
+        0.9654981895781771
+      ]
+    },
+    {
+      "prompt": "q2",
+      "logit": 1.566686903981884,
+      "logit_sd": 0.9843784541946645,
+      "posterior_mean_probability": 0.7892796105017474,
+      "probability_interval": [
+        0.4103159460529118,
+        0.9705746918549814
+      ]
+    },
+    {
+      "prompt": "q3",
+      "logit": 1.1641005523244554,
+      "logit_sd": 0.9792072397779379,
+      "posterior_mean_probability": 0.726400177913699,
+      "probability_interval": [
+        0.31970879437245053,
+        0.9561990874762955
+      ]
+    },
+    {
+      "prompt": "q4",
+      "logit": 1.3497701517623968,
+      "logit_sd": 0.7602620818127253,
+      "posterior_mean_probability": 0.7697687211338,
+      "probability_interval": [
+        0.4649784019557671,
+        0.9447919757743464
+      ]
+    },
+    {
+      "prompt": "q5",
+      "logit": 1.5979340567634301,
+      "logit_sd": 1.1409833942423415,
+      "posterior_mean_probability": 0.7834145983529502,
+      "probability_interval": [
+        0.3456190944962762,
+        0.9788392718270186
+      ]
+    },
+    {
+      "prompt": "q0",
+      "logit": -0.21691675221948734,
+      "logit_sd": 0.3739813566053888,
+      "posterior_mean_probability": 0.44773197088705097,
+      "probability_interval": [
+        0.27890357612705613,
+        0.6262291017984344
+      ]
+    },
+    {
+      "prompt": "q1",
+      "logit": -1.070359093979817,
+      "logit_sd": 0.8739227037947629,
+      "posterior_mean_probability": 0.2840319463878784,
+      "probability_interval": [
+        0.05823791191062383,
+        0.6553179058266134
+      ]
+    },
+    {
+      "prompt": "q2",
+      "logit": -0.21691675221948734,
+      "logit_sd": 0.3739813566053888,
+      "posterior_mean_probability": 0.44773197088705097,
+      "probability_interval": [
+        0.27890357612705613,
+        0.6262291017984344
+      ]
+    },
+    {
+      "prompt": "q3",
+      "logit": -1.070359093979817,
+      "logit_sd": 0.8739227037947629,
+      "posterior_mean_probability": 0.2840319463878784,
+      "probability_interval": [
+        0.05823791191062383,
+        0.6553179058266134
+      ]
+    },
+    {
+      "prompt": "q4",
+      "logit": -0.21691675221948734,
+      "logit_sd": 0.3739813566053888,
+      "posterior_mean_probability": 0.44773197088705097,
+      "probability_interval": [
+        0.27890357612705613,
+        0.6262291017984344
+      ]
+    },
+    {
+      "prompt": "q5",
+      "logit": -1.070359093979817,
+      "logit_sd": 0.8739227037947629,
+      "posterior_mean_probability": 0.2840319463878784,
+      "probability_interval": [
+        0.05823791191062383,
+        0.6553179058266134
+      ]
+    }
+  ],
+  "effective_dimension": 1.3733092113039014
+}

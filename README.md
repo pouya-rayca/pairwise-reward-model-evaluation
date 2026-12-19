@@ -14,6 +14,18 @@ flowchart LR
     A --> B --> C --> D --> E
 ```
 
+## Additional analysis
+
+**[Local posterior uncertainty for pairwise rewards](docs/advanced-engine.md)**
+
+The [Go estimator](../engines/main.go) adds a second fitting path based on damped Newton updates. It reports uncertainty in the latent reward difference for each comparison, integrates the win probability over that uncertainty and estimates how many parameter directions the observations constrain.
+
+```sh
+go run ./engines < examples/input.json
+```
+
+[Go implementation](engines/main.go) · [Test cases](engines/main_test.go) · [Example result](engines/result.json)
+
 ## Implementation map
 
 | Language | Module | Responsibility |

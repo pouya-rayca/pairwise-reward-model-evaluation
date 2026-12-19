@@ -33,3 +33,6 @@ jobs:
       - run: ruff format --check .
       - run: bash scripts/check.sh
       - run: python scripts/integration.py
+      - run: go vet ./...
+      - run: go test ./...
+      - run: go run ./engines < examples/input.json
