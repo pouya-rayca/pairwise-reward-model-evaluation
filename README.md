@@ -1,7 +1,5 @@
 # Testing pairwise reward models under a change in reviewer shortcuts
 
-[![Tracked source bytes by language, including tests](docs/source-bytes.svg)](#implementation-map)
-
 A longer answer can appear more convincing when higher-quality answers happen to be longer in training. The controlled experiment reverses that association while preserving the rule that generates each preference.
 
 Train a pairwise reward model and evaluate generalization to unseen prompt groups. The package runs as a Python command or as a local experiment service. The included study uses synthetic examples.
@@ -27,19 +25,6 @@ go run ./engines < examples/input.json
 ```
 
 [Go implementation](engines/main.go) · [Test cases](engines/main_test.go) · [Example result](engines/result.json)
-
-## Implementation map
-
-The chart counts bytes in tracked source and test files by extension. It excludes data, documentation, lockfiles and workflow configuration. Rebuild it from the repository root with `python scripts/source_bytes.py` after staging new files. GitHub Linguist uses its own classification rules.
-
-| Language | Module | Responsibility |
-| --- | --- | --- |
-| Python | [Model](preferencefit/model.py) · [FastAPI](preferencefit/service.py) | Research computation and experiment API |
-| Go | [Batch client](cmd/batch/batch.go) | Concurrent submissions with ordered receipts |
-| Rust | [Independent calculation](native/check.rs) | Recompute selected measurements from tabular observations |
-| Java | [Comparison utility](native/Compare.java) | Validate keys and numerical tolerances |
-| SQL | [SQLite schema](preferencefit/schema.sql) | Transactional storage and windowed comparisons |
-| Shell | [Verification script](scripts/check.sh) | Build and run the cross-language checks |
 
 ## Run the study
 
