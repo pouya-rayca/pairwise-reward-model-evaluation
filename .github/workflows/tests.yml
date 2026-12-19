@@ -1,5 +1,8 @@
 name: tests
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 jobs:
@@ -13,6 +16,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install '.[test]'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: python -m pip install '.[test,service]'
       - run: python -m pytest -q
       - run: preference-fit examples/input.json
+      - run: python -m preferencefit.experiment
+      - run: python -m pip install ruff==0.17.8
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: bash scripts/check.sh
+      - run: python scripts/integration.py

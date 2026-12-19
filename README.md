@@ -1,29 +1,53 @@
-# Preference Fit
+# Testing pairwise reward models under a change in reviewer shortcuts
 
-Train a pairwise reward model and evaluate generalization to unseen prompt groups.
+A longer answer can appear more convincing when higher-quality answers happen to be longer in training. The controlled experiment reverses that association while preserving the rule that generates each preference.
 
-## Research question
+Train a pairwise reward model and evaluate generalization to unseen prompt groups. The package runs as a Python command or as a local experiment service. The included study uses synthetic examples.
 
-Can observable answer attributes predict human choices between two responses? Fit a regularized Bradley–Terry model to feature differences. Scale each difference by its root mean square without subtracting the mean, preserving reversal symmetry. Optimize logistic cross entropy with an analytic gradient and use local curvature to describe parameter sensitivity.
+```mermaid
+flowchart LR
+    A["Grouped comparisons"]
+    B["Difference features"]
+    C["Regularized likelihood"]
+    D["Unseen prompt predictions"]
+    E["Shortcut reversal"]
+    A --> B --> C --> D --> E
+```
 
-## Run an experiment
+## Run the study
 
-Use Python 3.11 or 3.12. The example runs locally without API keys or a network connection after installation.
+Use Python 3.11 or 3.12 from the repository root.
 
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install -e '.[test]'
+python -m pip install -e '.[test,service]'
 preference-fit examples/input.json
+python -m preferencefit.experiment
 python -m pytest -q
 ```
 
-[Input fixture](examples/input.json) · [Example output](examples/report.json) · [Implementation](preferencefit/model.py)
+The first command after installation reads [this input](examples/input.json) and writes a JSON report to standard output. The second runs the [controlled study](preferencefit/experiment.py). Compare your output with the [reference report](examples/report.json) and [recorded experiment](examples/experiment.json). Minor floating-point differences can occur across numerical libraries.
 
-## Data and interpretation
+## What to look for
 
-List feature names in vector order. Each comparison gives a prompt group, left and right vectors and a probability target of 1 for a left win, 0 for a right win or 0.5 for a split vote. The positive penalty applies to the sum loss in scaled coordinates. The output uses original feature units.
+Reversing a spurious link between length and quality raised the full model’s average log loss from 0.468 to 0.691. The quality-only model stayed near 0.47.
 
-## Scope
+Inspect the training loss and held-out reliability bins separately. The held-out group cannot contribute to scaling. The experiment then tests a stronger shift by changing the relation between verbosity and evidence. A stable in-distribution score alone would miss this failure.
+
+## Read the implementation
+
+| Question | Start here |
+| --- | --- |
+| Which assumptions drive the result? | [Derivation, worked example and failure modes](docs/methods.md) |
+| What does the estimator actually compute? | [Core implementation](preferencefit/model.py) and [audit](preferencefit/audit.py) |
+| Which checks are independent? | [Verification protocol](docs/verification.md) and [Rust computation](native/check.rs) |
+| How are runs stored and compared? | [Architecture and transaction model](docs/architecture.md) |
+| How do I replay a batch? | [Operator guide](docs/operations.md) |
+| How do I challenge the assumptions? | [Tests](tests) and [experiment design](docs/experiment.md) |
+
+## Scope and provenance
 
 A linear reward cannot express arbitrary interactions or intransitive preferences. The inverse penalized Hessian provides local uncertainty under a Gaussian prior. It does not account for reviewer clustering. The example uses synthetic data. Its results are a check on the implementation and carry no empirical performance claim.
+
+This research prototype includes AI-assisted code and documentation. The model, audit, experiment and Rust calculation are specific to this project. The local run service, Go client and Java comparison utility follow a shared implementation across the portfolio so each repository can run independently.

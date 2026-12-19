@@ -59,20 +59,20 @@ def metrics(y, logits):
     p = expit(logits)
     decided = y != 0.5
     accuracy = np.where(logits == 0, 0.5, (logits > 0) == y)
-    return dict(
-        log_loss=float(np.mean(np.logaddexp(0, logits) - y * logits)),
-        brier=float(np.mean((p - y) ** 2)),
-        accuracy=float(accuracy[decided].mean()) if decided.any() else None,
-    )
+    return {
+        "log_loss": float(np.mean(np.logaddexp(0, logits) - y * logits)),
+        "brier": float(np.mean((p - y) ** 2)),
+        "accuracy": float(accuracy[decided].mean()) if decided.any() else None,
+    }
 
 
 def analyze(data):
     x, y, g = arrays(data)
     w, se = train(x, y, data.get("penalty", 1))
-    return dict(
-        weights=dict(zip(data["features"], w.tolist())),
-        local_sd=se.tolist(),
-        training=metrics(y, x @ w),
-        groups=len(np.unique(g)),
-        probability_left=expit(x @ w).tolist(),
-    )
+    return {
+        "weights": dict(zip(data["features"], w.tolist())),
+        "local_sd": se.tolist(),
+        "training": metrics(y, x @ w),
+        "groups": len(np.unique(g)),
+        "probability_left": expit(x @ w).tolist(),
+    }
